@@ -14,8 +14,8 @@ The agent design is the point: bookings and callbacks are created only by determ
 
 **Built with:** Twilio Conversation Relay, Twilio Voice (TwiML), Twilio Messaging (SMS), Node.js (zero-dependency WebSocket server), optional OpenAI/Anthropic/Gemini.
 
-**Public repo:** [GitHub URL — MIT LICENSE at repo root so it shows at the top]
+**Public repo:** https://github.com/sdwous/holdless (MIT LICENSE at repo root)
 **Demo video:** [public YouTube <3:00 — script di VIDEO-SCRIPT.md]
-**Testing access:** Call **[Twilio number]** any time (English; try "book a dental cleaning", then say a slot number; say "human" for the callback queue). No login. Simulator/dashboard: [hosted URL].
+**Testing access:** Call **[Twilio number]** any time (English; try "book a dental cleaning", then say a slot number; say "human" for the callback queue). No login. Simulator/dashboard: https://holdless.fcfs.workers.dev
 
 **Architecture write-up (optional, include it):** see ARCHITECTURE.md — paste summary + diagram.

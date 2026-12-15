@@ -267,9 +267,19 @@ return xml(`<?xml version="1.0" encoding="UTF-8"?><Response><Message>${esc(reply
 }
 if (url.pathname === '/api/simulate' && request.method === 'POST') {
 const { sessionId = 'browser', text = '', reset = false } = await readParams(request);
-if (reset || !sessions.has(sessionId)) sessions.set(sessionId, newSession('+1-555-0100 (simulator)'));
-if (!text) return json({ reply: GREETING, provider: 'deterministic' });
-return json(await agentReply(env, ctx, sessions.get(sessionId), text));
+const kv = kvOf(env); const sKey = 'session:' + String(sessionId).slice(0, 64);
+let session = null;
+if (!reset && kv) { try { const raw = await kv.get(sKey); if (raw) session = JSON.parse(raw); } catch {} }
+if (!session) session = sessions.get(sessionId) || newSession('+1-555-0100 (simulator)');
+if (reset) session = newSession('+1-555-0100 (simulator)');
+sessions.set(sessionId, session);
+if (!text) {
+if (kv) { try { await kv.put(sKey, JSON.stringify(session), { expirationTtl: 3600 }); } catch {} }
+return json({ reply: GREETING, provider: 'deterministic' });
+}
+const out = await agentReply(env, ctx, session, text);
+if (kv) { try { await kv.put(sKey, JSON.stringify(session), { expirationTtl: 3600 }); } catch {} }
+return json(out);
 }
 if (url.pathname === '/api/state') {
 const store = await loadStore(env);

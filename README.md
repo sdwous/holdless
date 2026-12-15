@@ -10,6 +10,10 @@ Built for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/) — **Tra
 - **Natural call feel**: Twilio Conversation Relay owns STT/TTS/turn-taking; HoldLess streams reply tokens word-by-word so speech starts fast, handles barge-in/interruption events, DTMF keypad fallback ("say the number" also works by keypress), and an emergency path that routes to triage instead of chatting.
 - **The human escape hatch is the product**: "human" → first in the callback queue + SMS + 15-minute promise. That's the anti-hold-music promise callers remember.
 
+## Live demo
+- **Judge dashboard + call simulator:** https://holdless.fcfs.workers.dev (Cloudflare Workers, same agent brain as the phone line)
+- **Phone line:** number added once the Twilio promo account is upgraded (see `BROWSER-STEPS.md`); webhooks already live: `POST /voice`, `POST /sms`, `WS /relay` on the host above.
+
 ## Run it (zero dependencies, Node ≥ 18)
 ```bash
 node server.mjs     # http://localhost:4180 — judge dashboard + call simulator (same agent brain)
@@ -19,7 +23,7 @@ The simulator sends text turns to the exact agent the phone line uses, so judges
 
 ## Connect a real Twilio number
 1. Get the $25 promo + upgrade first (Conversation Relay is not on trial accounts) — see `BROWSER-STEPS.md`. **Request by 22 Jan 2027; do it before the 23 Dec–4 Jan processing pause if possible.**
-2. Deploy anywhere with a public HTTPS/WSS URL; set env from `.env.example` (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `PUBLIC_BASE_URL`, optional one LLM key).
+2. Deploy anywhere with a public HTTPS/WSS URL; set env from `.env.example` (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `PUBLIC_BASE_URL`, optional one LLM key). The live host is a Cloudflare Worker: `node deploy/build-worker.mjs` bundles the same agent for Workers (KV-backed store/sessions); add the Twilio values as Worker secrets.
 3. In Twilio Console → Phone Numbers → your number → Voice webhook: `POST {PUBLIC_BASE_URL}/voice`; Messaging webhook: `POST {PUBLIC_BASE_URL}/sms`.
 4. Call the number. Webhook signatures are verified when `TWILIO_AUTH_TOKEN` is set.
 

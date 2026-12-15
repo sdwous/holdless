@@ -16,3 +16,12 @@ Devpost guidance: live call working in the first 10–15 s, script first, cut se
 - [ ] <3:00 hard cap (judges need not watch past 3:00); public (not unlisted) on YouTube per rules.
 - [ ] Title: "HoldLess — voice AI clinic line that never puts you on hold (Twilio Voice AI Hackathon)"
 - [ ] Description: phone number, repo, simulator URL, track.
+
+## YouTube fields (ready to paste; fill number after Twilio upgrade)
+- Title: HoldLess — voice AI clinic line that never puts you on hold (Twilio Voice AI Hackathon)
+- Description:
+  HoldLess answers instantly, books real appointments, queues human callbacks instead of hold music — built on Twilio Conversation Relay (Track 1: The Voice AI Agent).
+  Call it: [TWILIO NUMBER] · Try the simulator: https://holdless.fcfs.workers.dev · Code (MIT): https://github.com/sdwous/holdless
+  Bookings are created by deterministic tools with reference numbers and confirmed by SMS; an optional LLM may only rephrase, fact-checked. Reply CANCEL by SMS to cancel.
+- Tags: Twilio, Conversation Relay, voice AI, hackathon, AI agent, clinic, appointment booking
+- Visibility: Public. Length < 3:00. Thumbnail/end card: deploy/video-endcard.png

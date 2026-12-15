@@ -13,12 +13,12 @@ Promo facts from secondary summaries of the official rules (verify on the Devpos
 4. Buy/claim a voice+SMS-capable number using promo credit only; note the number for the submission + video.
 
 ## 3) Deploy + wire the number
-1. Deploy this folder to a public HTTPS/WSS host (free tier OK; must stay testable through judging, ~16 Feb 2027). Env: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `PUBLIC_BASE_URL`, optional ONE of `OPENAI_API_KEY`/`ANTHROPIC_API_KEY`/`GEMINI_API_KEY` (only if a free/existing key is available — agent works without).
+1. ✅ DONE 15 Dec 2026: deployed to Cloudflare Workers — https://holdless.fcfs.workers.dev (dashboard, /voice TwiML, /sms, WS /relay, KV store verified live). Remaining: add Worker secrets `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER` once the Twilio account exists (Cloudflare dashboard → Workers → holdless → Settings → Variables, or API); optional ONE LLM key only if free/existing.
 2. Twilio Console → Phone Numbers → your number → Voice: webhook `POST {PUBLIC_BASE_URL}/voice`; Messaging: `POST {PUBLIC_BASE_URL}/sms`.
 3. Call it end-to-end: book → SMS arrives → reply CANCEL → "human" callback → interruption test. Check server logs for `[relay]` lines + latency.
 
 ## 4) Repo + video
-1. Public GitHub repo, MIT LICENSE at root (shows at top), README with number + simulator URL. No keys in history.
+1. ✅ DONE 15 Dec 2026: https://github.com/sdwous/holdless public, MIT at root, simulator URL in README (add phone number to README after step 2.4).
 2. Record per VIDEO-SCRIPT.md → **public** YouTube <3:00.
 
 ## 5) Submit on Devpost before 25 Jan 2027, 5:00 PM PT

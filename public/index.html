@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoldLess — the clinic line that never puts you on hold</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div><strong>📞 HoldLess</strong><small>The clinic line that never puts you on hold.</small></div>
+<span id="health" class="badge">Checking…</span></header>
+<main>
+<section class="panel" aria-labelledby="simH">
+  <h1 id="simH">Call simulator (same brain as the phone line)</h1>
+  <p class="hint">Type what a caller would say. On a real call, Twilio Conversation Relay does speech-to-text, text-to-speech and interruption handling; this page sends the same text turns to the same agent.</p>
+  <div id="chat" class="chat" aria-live="polite"></div>
+  <div class="row"><input id="input" type="text" placeholder='Try: "I need to book a dental cleaning"' aria-label="What the caller says">
+  <button id="sendBtn" class="primary">Say it</button><button id="resetBtn">New call</button></div>
+  <div class="chips" id="chips"></div>
+</section>
+<section class="panel" aria-labelledby="stateH">
+  <h1 id="stateH">Real work done by calls</h1>
+  <div id="state">Loading…</div>
+  <button id="refreshBtn">Refresh</button>
+  <h2>How the phone line works</h2>
+  <ol class="hint">
+    <li>Caller dials the Twilio number → <code>POST /voice</code> returns TwiML <code>&lt;ConversationRelay&gt;</code>.</li>
+    <li>Twilio streams transcribed speech to <code>WS /relay</code>; HoldLess replies with streamed text tokens Twilio speaks aloud. Callers can interrupt (barge-in) at any time.</li>
+    <li>Bookings, refills and callbacks are created by deterministic tools — never invented by an LLM — then confirmed by SMS.</li>
+    <li>Say “human” any time: you get a callback reference instead of hold music.</li>
+  </ol>
+</section>
+</main>
+<footer>Twilio Voice AI Hackathon · Track 1: The Voice AI Agent · Conversation Relay + bring-your-own LLM (OpenAI / Anthropic / Gemini, optional).</footer>
+<script src="app.js"></script>
+</body></html>

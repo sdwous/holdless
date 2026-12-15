@@ -1,0 +1,23 @@
+:root{--bg:#0d1020;--panel:#171b31;--ink:#f4f5ff;--muted:#a7abd0;--accent:#ff4d6d;--accent2:#ffd166;--line:#2b3054}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;border-bottom:1px solid var(--line);font-size:1.3rem}
+header small{display:block;color:var(--muted);font-size:.85rem}
+.badge{border:1px solid var(--accent2);color:var(--accent2);border-radius:999px;padding:.25rem .7rem;font-size:.85rem;font-weight:700}
+main{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;padding:1rem;max-width:1300px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+h1{font-size:1.15rem;margin:.1rem 0 .6rem}h2{font-size:1rem}h3{font-size:.95rem;margin:.9rem 0 .3rem}
+.chat{display:flex;flex-direction:column;gap:.6rem;max-height:52vh;overflow:auto;padding:.4rem}
+.bubble{max-width:85%;border-radius:14px;padding:.6rem .9rem;background:#10142a;border:1px solid var(--line)}
+.bubble p{margin:.2rem 0}.bubble small{color:var(--muted)}
+.bubble.caller{align-self:flex-end;border-color:var(--accent2)}
+.bubble.agent{align-self:flex-start;border-color:var(--accent)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+input[type=text]{flex:1;min-width:240px}
+button,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:#1e2342;color:var(--ink);padding:.6rem 1rem}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}.chips button{font-size:.85rem;padding:.4rem .7rem}
+.hint{color:var(--muted);font-size:.92rem}code{color:var(--accent2)}
+footer{padding:1rem 1.25rem;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:860px){main{grid-template-columns:1fr}}

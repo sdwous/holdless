@@ -1,0 +1,3 @@
+{"name":"holdless","version":"1.0.0","type":"module","license":"MIT",
+ "description":"Voice AI clinic line that never puts you on hold — Twilio Conversation Relay",
+ "scripts":{"start":"node server.mjs","test":"node test/smoke.mjs"},"engines":{"node":">=18"}}
